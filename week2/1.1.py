@@ -20,14 +20,12 @@ class SinglyLinkedList:
     def insert_after(self, target, value):
         current = self.head
 
-        # Идём по цепочке, пока не найдём target
         while current is not None and current.data != target:
             current = current.next
 
         if current is None:
             return False
 
-        # Вставляем новый узел между найденным и следующим
         node = Node(value)
         node.next = current.next
         current.next = node
